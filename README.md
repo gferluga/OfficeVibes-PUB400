@@ -6,7 +6,7 @@ This edition targets an ordinary user account on a shared IBM i system. It requi
 
 ## Tested on PUB400
 
-![OfficeVibes/400 main menu running on IBM i 7.5 at PUB400](screenshots/officevibes-pub400.png)
+![OfficeVibes/400 main menu running on IBM i 7.5 at PUB400](screenshots/officevibes-pub400.jpg)
 
 *Live 5250 session on PUB400, December 16, 2026. The administrator label refers to the application role, not IBM i system authority.*
 
