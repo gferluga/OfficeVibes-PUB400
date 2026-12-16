@@ -1,0 +1,61 @@
+OfficeVibes-PUB400 - generated installation commands
+
+Target account: @USER@
+Target library: @LIB@
+Target IFS directory: @IFS@
+
+1. In your 5250 session, ensure the library already exists, is yours,
+   is EMPTY on first install, and its create authority is *EXCLUDE:
+   DSPLIB LIB(@LIB@)
+   Check the compiler with CRTBNDRPG and F4, then F3 to cancel.
+   Check your home directory with WRKLNK OBJ('/home/@USER@').
+
+2. In a local terminal, change to the generated build/src directory.
+   Connect using:
+   sftp -P 2222 @USER@@pub400.com
+   Verify the server identity before accepting its host key.
+   Enter the password interactively; do not put it into a script.
+
+   At the sftp> prompt:
+   cd /home/@USER@
+   mkdir office
+   chmod 700 office
+   cd office
+   lpwd
+   put *
+   ls
+   bye
+
+   If the office folder already exists, inspect it first and stop if it contains
+   unrelated files. Verify lpwd points at your GENERATED src directory.
+   SFTP preserves bytes; CPYFRMSTMF explicitly converts ASCII source to IBM i.
+
+3. Back in 5250, run these commands individually, stopping on any error:
+
+   CRTSRCPF FILE(@LIB@/QRPGLESRC) RCDLEN(112)
+   CPYFRMSTMF FROMSTMF('@IFS@/OVTEST.RPGLE') TOMBR('/QSYS.LIB/@LIB@.LIB/QRPGLESRC.FILE/OVTEST.MBR') MBROPT(*REPLACE) STMFCCSID(819)
+   CRTBNDRPG PGM(@LIB@/OVTEST) SRCFILE(@LIB@/QRPGLESRC) SRCMBR(OVTEST)
+   CALL @LIB@/OVTEST
+   DSPOBJD OBJ(@LIB@/OVTEST) OBJTYPE(*PGM)
+
+   The object must exist with attribute RPGLE. DSPJOBLOG can show the
+   test message "OfficeVibes: RPG OK" if it disappeared from the screen.
+
+4. Compile the installer and run it:
+
+   CRTSRCPF FILE(@LIB@/QCLSRC) RCDLEN(112)
+   CPYFRMSTMF FROMSTMF('@IFS@/BLDOFF.CLLE') TOMBR('/QSYS.LIB/@LIB@.LIB/QCLSRC.FILE/BLDOFF.MBR') MBROPT(*REPLACE) STMFCCSID(819)
+   CRTBNDCL PGM(@LIB@/BLDOFF) SRCFILE(@LIB@/QCLSRC) SRCMBR(BLDOFF)
+   CALL @LIB@/BLDOFF
+
+   Wait for the build result. If it reports Build FAILED, examine F1,
+   DSPJOBLOG and WRKSPLF; do not launch until errors are resolved.
+
+5. Launch:
+   GO @LIB@/OFFICE
+
+   The build and menu make @LIB@ the current library of this job.
+   Use CHGCURLIB CURLIB(your-original-library) after exiting as needed.
+
+Do not grant *PUBLIC access, request *ALLOBJ, change user profiles,
+or start system-wide services. PUB400 is a shared learning environment.

@@ -1,0 +1,154 @@
+     A* OVDOC - OfficeVibes/400 screens
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF04(04)
+     A                                      CF05(05)
+     A                                      CF06(06)
+     A                                      CF07(07)
+     A                                      CF08(08)
+     A                                      CF09(09)
+     A                                      CF10(10)
+     A                                      CF11(11)
+     A                                      HELP
+     A                                      ALTHELP
+     A          R DLIST
+     A          H                           HLPARA(*RCD)
+     A                                      HLPRCD(HDLIST)
+     A            DHDR          78A  O  1  2DSPATR(HI)
+     A            DTTL          50A  O  3  3DSPATR(HI)
+     A            DCOL          77A  O  5  2COLOR(BLU)
+     A            DOP01          2A  I  6  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN01         72A  O  6  7COLOR(GRN)
+     A            DOP02          2A  I  7  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN02         72A  O  7  7COLOR(TRQ)
+     A            DOP03          2A  I  8  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN03         72A  O  8  7COLOR(GRN)
+     A            DOP04          2A  I  9  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN04         72A  O  9  7COLOR(TRQ)
+     A            DOP05          2A  I 10  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN05         72A  O 10  7COLOR(GRN)
+     A            DOP06          2A  I 11  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN06         72A  O 11  7COLOR(TRQ)
+     A            DOP07          2A  I 12  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN07         72A  O 12  7COLOR(GRN)
+     A            DOP08          2A  I 13  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN08         72A  O 13  7COLOR(TRQ)
+     A            DOP09          2A  I 14  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN09         72A  O 14  7COLOR(GRN)
+     A            DOP10          2A  I 15  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN10         72A  O 15  7COLOR(TRQ)
+     A            DOP11          2A  I 16  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN11         72A  O 16  7COLOR(GRN)
+     A            DOP12          2A  I 17  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN12         72A  O 17  7COLOR(TRQ)
+     A            DOP13          2A  I 18  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN13         72A  O 18  7COLOR(GRN)
+     A            DOP14          2A  I 19  3CHECK(LC)
+     A                                      DSPATR(UL)
+     A            DLN14         72A  O 19  7COLOR(TRQ)
+     A            DMSG          74A  O 21  3DSPATR(HI)
+     A            DFK1          78A  O 22  2COLOR(BLU)
+     A            DFK2          78A  O 23  2COLOR(BLU)
+     A                                  2 32'D O C U M E N T S'
+     A                                      DSPATR(HI)
+     A                                  3 55'[=] = one document'
+     A                                      COLOR(YLW)
+     A          R DNEW
+     A          H                           HLPARA(*RCD)
+     A                                      HLPRCD(HDNEW)
+     A            NHDR          78A  O  1  2DSPATR(HI)
+     A            NMSG          74A  O 21  3DSPATR(HI)
+     A            NFK           78A  O 23  2COLOR(BLU)
+     A                                  4  3'Document name'
+     A            NNAME         10A  B  4 24DSPATR(UL)
+     A                                  4 37'Up to 10 letters or digits'
+     A                                      COLOR(BLU)
+     A                                  6  3'Title'
+     A            NTITL         40A  B  6 24CHECK(LC)
+     A                                      DSPATR(UL)
+     A          R DEDIT
+     A          H                           HLPARA(*RCD)
+     A                                      HLPRCD(HDEDIT)
+     A            EHDR          78A  O  1  2DSPATR(HI)
+     A            EINF          74A  O  3  3DSPATR(HI)
+     A                                  5  3'....+....1....+....2....+....3....-
+     A                                      +....4....+....5....+....6....+....-
+     A                                      7....+.'
+     A                                      COLOR(BLU)
+     A            ED01          76A  B  6  3CHECK(LC)
+     A            ED02          76A  B  7  3CHECK(LC)
+     A            ED03          76A  B  8  3CHECK(LC)
+     A            ED04          76A  B  9  3CHECK(LC)
+     A            ED05          76A  B 10  3CHECK(LC)
+     A            ED06          76A  B 11  3CHECK(LC)
+     A            ED07          76A  B 12  3CHECK(LC)
+     A            ED08          76A  B 13  3CHECK(LC)
+     A            ED09          76A  B 14  3CHECK(LC)
+     A            ED10          76A  B 15  3CHECK(LC)
+     A            ED11          76A  B 16  3CHECK(LC)
+     A            ED12          76A  B 17  3CHECK(LC)
+     A            ED13          76A  B 18  3CHECK(LC)
+     A            ED14          76A  B 19  3CHECK(LC)
+     A            ED15          76A  B 20  3CHECK(LC)
+     A            EMSG          74A  O 21  3DSPATR(HI)
+     A            EFK1          78A  O 22  2COLOR(BLU)
+     A            EFK2          78A  O 23  2COLOR(BLU)
+     A          R HDLIST
+     A                                  1  2'Help - Documents'
+     A                                      DSPATR(HI)
+     A                                  3  3'Each line is one of your documents-
+     A                                      , fourteen to a page.  A document'
+     A                                  4  3'holds up to 500 lines of text.'
+     A                                  6  3'Type an option beside a document:'
+     A                                  7  3'2 opens the editor, 6 prints the d-
+     A                                      ocument, 4 deletes it.'
+     A                                  8  3'Or put the cursor on its line and -
+     A                                      press Enter to open it.'
+     A                                 10  3'F6 creates a new document.'
+     A                                 11  3'F7 and F8 page backward and forwar-
+     A                                      d through a long list.'
+     A                                 23  2'Press Enter to return.'
+     A                                      COLOR(BLU)
+     A          R HDNEW
+     A                                  1  2'Help - New document'
+     A                                      DSPATR(HI)
+     A                                  3  3'Give the document a short name and-
+     A                                       a title, then press Enter.'
+     A                                  4  3'The editor opens straight away.'
+     A                                 23  2'Press Enter to return.'
+     A                                      COLOR(BLU)
+     A          R HDEDIT
+     A                                  1  2'Help - Document editor'
+     A                                      DSPATR(HI)
+     A                                  3  3'Type on any of the fifteen lines. -
+     A                                       What you type is kept when you pre-
+     A                                      ss'
+     A                                  4  3'Enter or any function key, but it -
+     A                                      is only stored when you press F10.'
+     A                                  6  3'F7 and F8 move up and down through-
+     A                                       the document, fifteen lines at a t-
+     A                                      ime.'
+     A                                  7  3'F6 inserts an empty line where the-
+     A                                       cursor is.'
+     A                                  8  3'F9 deletes the line where the curs-
+     A                                      or is.'
+     A                                  9  3'F10 saves the document.  F11 print-
+     A                                      s it.'
+     A                                 11  3'F3 leaves.  If there are unsaved c-
+     A                                      hanges you are warned once first.'
+     A                                 23  2'Press Enter to return.'
+     A                                      COLOR(BLU)

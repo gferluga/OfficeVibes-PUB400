@@ -1,0 +1,9 @@
+/* OFFMNUC - program behind the GO OFFICE menu */
+PGM        PARM(&MNU &MNULIB &RTNCDE)
+  DCL        VAR(&MNU)    TYPE(*CHAR) LEN(10)
+  DCL        VAR(&MNULIB) TYPE(*CHAR) LEN(10)
+  DCL        VAR(&RTNCDE) TYPE(*CHAR) LEN(2)
+  CHGCURLIB  CURLIB(@LIB@)
+  CALL       PGM(@LIB@/OFFMENU)
+  CHGVAR     VAR(&RTNCDE) VALUE(X'FFFF')
+ENDPGM

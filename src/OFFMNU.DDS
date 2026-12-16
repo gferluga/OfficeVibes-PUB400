@@ -1,0 +1,219 @@
+     A* OFFMNU - OfficeVibes/400 screens
+     A                                      DSPSIZ(24 80 *DS3)
+     A                                      CA03(03 'Exit')
+     A                                      CA12(12 'Cancel')
+     A                                      CF04(04)
+     A                                      CF05(05)
+     A                                      CF06(06)
+     A                                      CF07(07)
+     A                                      CF08(08)
+     A                                      CF09(09)
+     A                                      CF10(10)
+     A                                      CF11(11)
+     A                                      HELP
+     A                                      ALTHELP
+     A          R MNUREC
+     A          H                           HLPARA(*RCD)
+     A                                      HLPRCD(HMNUREC)
+     A            MHDR          78A  O  1  2DSPATR(HI)
+     A                                  2 26'O F F I C E V I B E S / 4 0 0'
+     A                                      DSPATR(HI)
+     A                                  3 29'Office Suite for OS/400'
+     A                                  4  3'Select one of the following:'
+     A                                  6  8' 1. Calendar'
+     A                                  7  8' 2. Mail, messages and chat'
+     A                                  8  8' 3. Notes, tasks and phone book'
+     A                                  9  8' 4. Documents and spreadsheets'
+     A                                 10  8' 5. Search everything'
+     A                                 11  8' 6. Office directory'
+     A                                 12  8' 7. Games and the office cat'
+     A                                 13  8' 8. Printed output'
+     A                                 14  8' 9. Settings'
+     A                                 15  8'10. Administration'
+     A            MI01          12A  O  6 41DSPATR(HI)
+     A            MI02          12A  O  7 41DSPATR(HI)
+     A            MI03          12A  O  8 41DSPATR(HI)
+     A                                 17  8'90. Sign off'
+     A            MCT           20A  O  5 56DSPATR(HI)
+     A            MWK           20A  O  6 56
+     A            MC1           21A  O  7 55
+     A            MC2           21A  O  8 55
+     A            MC3           21A  O  9 55
+     A            MC4           21A  O 10 55
+     A            MC5           21A  O 11 55
+     A            MC6           21A  O 12 55
+     A            MA1           12A  O 14 60
+     A            MA2           12A  O 15 60
+     A            MA3           12A  O 16 60
+     A            MA4           12A  O 17 60
+     A            MA5           12A  O 18 60
+     A            MA6           12A  O 19 60
+     A            MSGN          52A  O 21 27
+     A                                 21  3'Selection . . .'
+     A            MSEL           3A  B 21 20DSPATR(UL)
+     A            MMSG          74A  O 22  3DSPATR(HI)
+     A            MFKEY         78A  O 23  2COLOR(BLU)
+     A          R PROF
+     A          H                           HLPARA(*RCD)
+     A                                      HLPRCD(HPROF)
+     A            PHDR          78A  O  1  2DSPATR(HI)
+     A            PMSG          74A  O 21  3DSPATR(HI)
+     A            PFK           78A  O 23  2COLOR(BLU)
+     A                                  2 33'S E T T I N G S'
+     A                                      DSPATR(HI)
+     A                                  3  3'About you'
+     A                                      COLOR(WHT)
+     A                                  4  3'Your name'
+     A            PNAME         30A  B  4 24CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                  5  3'Department'
+     A            PDEPT         20A  B  5 24CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                  6  3'Phone'
+     A            PPHON         20A  B  6 24CHECK(LC)
+     A                                      DSPATR(UL)
+     A                                  7  3'Pop-up messages'
+     A            PPOP           1A  B  7 24DSPATR(UL)
+     A                                  7 37'Y = show at once, N = wait quietly'
+     A                                      COLOR(BLU)
+     A                                  9  3'Calendar and clock'
+     A                                      COLOR(WHT)
+     A                                 10  3'Time zone'
+     A            PZONE          6A  B 10 24DSPATR(UL)
+     A            PZH           42A  O 10 37COLOR(BLU)
+     A                                 11  3'Week starts on'
+     A            PWEEK          1A  B 11 24DSPATR(UL)
+     A                                 11 37'S = Sunday, M = Monday'
+     A                                      COLOR(BLU)
+     A                                 12  3'Working day'
+     A            PDBEG          5A  B 12 24DSPATR(UL)
+     A                                 12 30'to'
+     A            PDEND          5A  B 12 33DSPATR(UL)
+     A                                 12 40'HH:MM, such as 08:00 to 17:00'
+     A                                      COLOR(BLU)
+     A                                 13  3'Units'
+     A            PUNIT          1A  B 13 24DSPATR(UL)
+     A                                 13 37'I = 12-hour clock, M/D/YYYY'
+     A                                      COLOR(BLU)
+     A                                 14 37'M = metric: 24-hour clock, D.M.YYY-
+     A                                      Y'
+     A                                      COLOR(BLU)
+     A                                 15  3'Animations'
+     A                                      COLOR(WHT)
+     A                                 16  3'Animations'
+     A            PANIM          1A  B 16 24DSPATR(UL)
+     A                                 16 37'Y or N.  N stops everything that m-
+     A                                      oves'
+     A                                      COLOR(BLU)
+     A                                 17  3'Character'
+     A            PCHAR          7A  B 17 24DSPATR(UL)
+     A                                 17 37'COFFEE CAT DOG ROBOT FISH NONE'
+     A                                      COLOR(BLU)
+     A                                 18  3'Screen saver after'
+     A            PSAVE          3A  B 18 24DSPATR(UL)
+     A                                 18 37'Minutes on the calendar.  0 = neve-
+     A                                      r'
+     A                                      COLOR(BLU)
+     A                                 19  3'Chat refresh'
+     A            PCHAT          1A  B 19 24DSPATR(UL)
+     A                                 19 37'A = new lines appear, M = press F5'
+     A                                      COLOR(BLU)
+     A          R SUBM
+     A          H                           HLPARA(*RCD)
+     A                                      HLPRCD(HSUBM)
+     A            SBHDR         78A  O  1  2DSPATR(HI)
+     A            SBTTL         40A  O  3 21DSPATR(HI)
+     A                                  5  3'Select one of the following:'
+     A            SO1           36A  O  7  8
+     A            SC1           16A  O  7 46DSPATR(HI)
+     A            SO2           36A  O  8  8
+     A            SC2           16A  O  8 46DSPATR(HI)
+     A            SO3           36A  O  9  8
+     A            SC3           16A  O  9 46DSPATR(HI)
+     A            SO4           36A  O 10  8
+     A            SC4           16A  O 10 46DSPATR(HI)
+     A            SO5           36A  O 11  8
+     A            SC5           16A  O 11 46DSPATR(HI)
+     A            SO6           36A  O 12  8
+     A            SC6           16A  O 12 46DSPATR(HI)
+     A                                 20  3'Selection . . .'
+     A            SSEL           2A  B 20 20DSPATR(UL)
+     A            SBMSG         74A  O 22  3DSPATR(HI)
+     A            SBFK          78A  O 23  2COLOR(BLU)
+     A          R HMNUREC
+     A                                  1  2'Help - Main menu'
+     A                                      DSPATR(HI)
+     A                                  3  3'Type the number of an option and p-
+     A                                      ress Enter.'
+     A                                  4  3'You can also put the cursor on a l-
+     A                                      ine and press Enter to pick it.'
+     A                                  6  3' 1  Calendar: appointments, meetin-
+     A                                      gs, rooms, holidays and shared cale-
+     A                                      ndars.'
+     A                                  7  3' 2  Mail, messages and chat: a men-
+     A                                      u of the three ways to reach people-
+     A                                      .'
+     A                                  8  3' 3  Notes, tasks and phone book: a-
+     A                                       menu of your own organizer.'
+     A                                  9  3' 4  Documents and spreadsheets, an-
+     A                                      d the printed output they make.'
+     A                                 10  3' 5  Search everything: one search -
+     A                                      across all of your office items.'
+     A                                 11  3' 6  Office directory: who is enrol-
+     A                                      led.'
+     A                                 12  3' 7  Games and the office cat.'
+     A                                 13  3' 8  Printed output: everything you-
+     A                                       printed with a Print key.'
+     A                                 14  3' 9  Settings: your name and phone,-
+     A                                       pop-ups, animations and more.'
+     A                                 15  3'10  Administration: for office adm-
+     A                                      inistrators only.'
+     A                                 17  3'The counts beside the options show-
+     A                                       what is waiting for you.'
+     A                                 18  3'F3 or 90 leaves the office.  F5 re-
+     A                                      freshes the counts.'
+     A                                 23  2'Press Enter to return.'
+     A                                      COLOR(BLU)
+     A          R HPROF
+     A                                  1  2'Help - Settings'
+     A                                      DSPATR(HI)
+     A                                  3  3'Name, department and phone: how ot-
+     A                                      hers see you in the office director-
+     A                                      y.'
+     A                                  4  3'Pop-up messages: Y shows reminders-
+     A                                      , mail and chat requests at once.'
+     A                                  5  3'Time zone: your offset from UTC, s-
+     A                                      uch as -05:00.  New appointments us-
+     A                                      e it'
+     A                                  6  3'and are stored in office time.  Bl-
+     A                                      ank means you are in office time.'
+     A                                  7  3'Week starts on: S or M, for every -
+     A                                      month on the screen.'
+     A                                  8  3'Working day: new appointments star-
+     A                                      t at the start, and the week and mo-
+     A                                      nth'
+     A                                  9  3'views are drawn around these hours-
+     A                                      .'
+     A                                 10  3'Units: I for 12-hour clock and M/D-
+     A                                      /YYYY, M for 24-hour and D.M.YYYY.'
+     A                                 11  3'Animations: N stops everything tha-
+     A                                      t moves by itself.  Character is sh-
+     A                                      own'
+     A                                 12  3'on the calendar.  Screen saver: id-
+     A                                      le minutes, 0 never.  Chat refresh:-
+     A                                       A'
+     A                                 13  3'shows new lines as they arrive, M -
+     A                                      only when you press F5.'
+     A                                 23  2'Press Enter to return.'
+     A                                      COLOR(BLU)
+     A          R HSUBM
+     A                                  1  2'Help - Menu'
+     A                                      DSPATR(HI)
+     A                                  3  3'Type the number of an option and p-
+     A                                      ress Enter, or put the cursor on it'
+     A                                  4  3'and press Enter.'
+     A                                  6  3'The counts show new mail and messa-
+     A                                      ges, and open tasks.'
+     A                                  7  3'F12 goes back to the main menu.'
+     A                                 23  2'Press Enter to return.'
+     A                                      COLOR(BLU)
